@@ -1,0 +1,157 @@
+{% include 'components/_header.html' %}
+{% load static %}
+{% load humanize %}
+{% load shop_tags %}
+
+<!-- Main start -->
+<main>
+    <div class="content">
+        <div class="container">
+            <h2 class="content__title">{{ title }}</h2>
+
+            <div class="list_filter">
+                <div class="list_label">
+
+                    <div class="brand">
+                        <button class="cat_name" type="button">
+                            <span>{% if request.GET.brand %}
+                                    Бренд: {{ request.GET.brand }}
+                                    {% else %}
+                                        Бренд
+                                    {% endif %}
+                            </span>
+                            <img src="{% static 'assets/image/icons/errow_down.svg' %}" alt="">
+                        </button>
+                        <ul class="list_cat">
+                            <li>
+                                <a class="category" href="?{% query_params brand='' page=1 %}">Все бренды</a>
+                            </li>
+
+                            {% for brand in brands %}
+                            <li>
+                                <a class="category" href="?{% query_params brand=brand.name page=1 %}">
+                                    {{ brand.name }}
+                                </a>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+
+                    {% if color_codes %}
+                    <div class="brand brand1">
+                        <button class="cat_name" type="button" style="display: flex; align-items: center; justify-content: space-between;">
+                            <span style="display: flex; align-items: center; gap: 10px;">
+                                {% if request.GET.color_code %}
+                                    Цвет:
+                                    <span style="width: 20px; height: 20px; background-color: {{ request.GET.color_code }}; border: 1px solid #ccc; border-radius: 50%; display: inline-block;"></span>
+                                {% else %}
+                                    Цвет
+                                {% endif %}
+                            </span>
+                            <img src="{% static 'assets/image/icons/errow_down.svg' %}" alt="">
+                        </button>
+                        <div class="list_cat">
+                            <div style="display: flex; flex-wrap: wrap; gap: 10px; padding: 10px;">
+
+
+                                <a href="?{% query_params color_code='' page=1 %}"
+                                   style="width: 100%; text-align: left; margin-bottom: 20px; font-size: 20px; text-decoration: none;
+                                          font-family: 'Medium'; font-style: normal; font-weight: 500;
+                                          line-height: 150%; color: #082040;">
+                                    Сбросить
+                                </a>
+
+                                {% for code in color_codes %}
+                                <a href="?{% query_params color_code=code page=1 %}"
+                                   class="color-swatch"
+                                   style=" background-color: {{ code }}; width: 25px; height: 25px; display: block;
+                                           border-radius: 50%; border: 1px solid #ccc;
+                                           box-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+                                           cursor: pointer;
+                                         "
+                                   title="{{ code }}">
+                                </a>
+                                {% endfor %}
+
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <div class="brand brand2">
+                        <button class="cat_name" type="button">
+                            <span>{% if request.GET.price_from %}
+                                        От: {{ request.GET.price_from|intcomma }} сум
+                                    {% else %}
+                                        Цена от
+                                    {% endif %}
+                            </span>
+                            <img src="{% static 'assets/image/icons/errow_down.svg' %}" alt="">
+                        </button>
+                        <ul class="list_cat" style="max-height: 200px; overflow-y: auto;">
+
+
+                            <li><a class="category" href="?{% query_params price_from='' page=1 %}">Любая</a></li>
+
+                            {% for price in price_values %}
+                            <li>
+                                <a class="category" href="?{% query_params price_from=price page=1 %}">
+                                    {{ price|intcomma }} сум
+                                </a>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+
+                    <div class="brand brand3">
+                        <button class="cat_name" type="button">
+                            <span>{% if request.GET.price_till %}
+                                        До: {{ request.GET.price_till|intcomma }} сум
+                                    {% else %}
+                                        Цена до
+                                    {% endif %}
+                            </span>
+                            <img src="{% static 'assets/image/icons/errow_down.svg' %}" alt="">
+                        </button>
+                        <ul class="list_cat" style="max-height: 200px; overflow-y: auto;">
+
+                            <li><a class="category" href="?{% query_params price_till='' page=1 %}">Любая</a></li>
+
+                            {% for price in price_values %}
+                            <li>
+                                <a class="category" href="?{% query_params price_till=price page=1 %}">
+                                    {{ price|intcomma }} сум
+                                </a>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="content">
+        <div class="container">
+
+            <div class="content__cards list_cards">
+
+                {% for p in products %}
+                    {% include 'components/_product_card.html' %}
+                {% endfor %}
+            </div>
+
+            {% include 'components/_pagination.html' %}
+        </div>
+    </div>
+
+
+</main>
+<!-- Main end -->
+
+
+{% include 'components/_footer.html' %}

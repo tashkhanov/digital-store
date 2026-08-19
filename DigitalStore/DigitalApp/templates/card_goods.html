@@ -1,0 +1,101 @@
+{% include 'components/_header.html' %}
+{% load humanize %}
+{% load static %}
+
+<main>
+    <div class="content">
+        <div class="container">
+            <div class="my_card_orders">
+                <h3>Моя Корзина</h3>
+            </div>
+
+            <div class="total_products_price">
+                <p class="total_products_cart"><span>Общее количество: </span> {{ cart_quantity }}</p>
+                <p class="total_price_cart"><span>Общая стоимость: </span>{{ cart_price|intcomma }} сум</p>
+            </div>
+
+            <ul class="list_card_orders">
+                {% for p_cart in products_cart %}
+                <li class="order order_cart">
+                    <div class="info">
+                        <a href="{{ p_cart.product.get_absolute_url }}">
+                            <img class="order_cart_img" src="{{ p_cart.product.image.url }}"
+                                 alt="{{ p_cart.product.name }}">
+                        </a>
+                        <div class="info_order"> 
+                            <h4 class="product_title">{{ p_cart.product.name }}</h4>
+
+                            <div class="color_quantity">
+                                {% if p_cart.product.color_code %}
+                                <div class="color" style="display: flex; align-items: center">
+                                    <p>Цвет:</p>
+                                    <span style="background-color: {{ p_cart.product.color_code }}; width: 20px; height: 20px; display: block; border-radius: 50%; border: 1px solid #ccc;"></span>
+                                </div>
+                                {% endif %}
+
+
+                                <div class="quantity">
+                                    <p>Кол-во:</p>
+                                    <span>{{ p_cart.quantity }}</span>
+
+                                    <div class="quantity_arrow">
+                                        <a href="{% url 'add_or_delete' p_cart.product.slug 'add' %}">
+                                            <img class="chg-quantity update-cart"
+                                                 src="{% static 'assets/image/icons/arrow-up.png' %}" alt="up">
+                                        </a>
+                                        <a href="{% url 'add_or_delete' p_cart.product.slug 'remove' %}">
+                                            <img class="chg-quantity update-cart"
+                                                 src="{% static 'assets/image/icons/arrow-down.png' %}" alt="down">
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="price_cart">
+                        <p class="product_price_title">Стоимость</p>
+                        <p class="product_price">{{ p_cart.product.get_price|intcomma }} сум</p>
+                    </div>
+
+                    <div class="data_add">
+                        <p class="product_data">Дата добавления</p>
+                        <div class="data">
+                            <img src="{% static 'assets/image/icons/clarity_date-line.svg' %}" alt="">
+                            <span>{{ p_cart.added_at|date:"d.m.Y" }}</span>
+                        </div>
+                    </div>
+
+
+                    <div class="price_cart">
+                        <p class="product_price_title">Итого</p>
+                        <p class="product_price">{{ p_cart.get_total_price|intcomma }} сум</p>
+                    </div>
+
+                </li>
+                {% empty %}
+                <h2 style="text-align: center; margin: 50px 0;
+                    font-family: 'Medium';
+                    font-style: normal;
+                    font-weight: 500;
+                    font-size: 25px;
+                    line-height: 150%;
+                    color: #082040;">
+                    Ваша корзина пуста
+                </h2>
+                {% endfor %}
+            </ul>
+
+
+            {% if products_cart %}
+            <div class="order_btns">
+                <a href="{% url 'clear_cart' %}" class="btn_order">Очистить корзину</a>
+                <a href="{% url 'checkout' %}" class="btn_order">Оформить заказ</a>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+</main>
+
+{% include 'components/_footer.html' %}

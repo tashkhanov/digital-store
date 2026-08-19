@@ -1,0 +1,80 @@
+{% include 'components/_header.html' %}
+{% load humanize %}
+{% load static %}
+
+<!-- Main start -->
+<main>
+    <div class="content">
+        <div class="container">
+            <div class="detail_product">
+                <div class="product_img">
+                    <img class="product_img-img" src="{{ product.image.url }}" alt="" style="object-fit: cover">
+                </div>
+                <div class="product_info">
+                    <h2 class="title__product">{{ product.name }}</h2>
+                    <div class="price_color">
+                        <div class="price_product">
+                            <p>Цена:</p>
+                            <h3>{{ product.get_price|intcomma }} сум</h3>
+                        </div>
+                        <div class="color_product">
+                            <p>Цвет:</p>
+                            <div class="box_color">
+                                {% for c in same_colors %}
+                                <a href="{{ c.get_absolute_url }}" data-tabs="white" class="color_squer first active"
+                                   style="background:{{ c.color_code }};"></a>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="list_button">
+                        <a href="{% url 'add_or_delete' product.slug 'add' %}" class="btn btn_cage1"><img src="{% static 'assets/image/icons/cage.svg' %}" alt="">
+                            <span>Вкорзину</span> </a>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="product_detail_info">
+                <h4 class="title_info">Общие характеристики:</h4>
+                <ul class="list_info">
+
+                    {% for char in product.characteristics.all %}
+                    <li>
+                        <p class="list_left">{{ char.name }}</p> <span class="list_right">{{ char.value }}</span>
+                    </li>
+                    {% endfor %}
+
+                </ul>
+                <h5 class="title_info">Гарантия: {{ product.warranty }}</h5>
+            </div>
+
+            <div class="same_products">
+                <div class="content">
+                    <div class="container">
+                        <div class="same_product_text">
+                            <h2 class="content__title">Похожие товары</h2>
+                            <a href="{{ product.category.get_absolute_url }}" class="content__title"><span>Больше Товаров</span><img
+                                    src="{% static 'assets/image/icons/errow_right.svg' %}"
+                                    alt=""></a>
+                        </div>
+                        <div class="content__cards">
+
+                            {% for p in same_products|slice:":6" %}
+                                {% include 'components/_product_card.html' %}
+                            {% endfor %}
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</main>
+<!-- Main end -->
+
+{% include 'components/_footer.html' %}

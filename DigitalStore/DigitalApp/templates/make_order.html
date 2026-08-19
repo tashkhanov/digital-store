@@ -1,0 +1,76 @@
+{% include 'components/_header.html' %}
+{% load humanize %}
+
+
+<main>
+    <div class="content">
+        <div class="container">
+            <h2 class="checkout_title">Оформление заказа</h2>
+
+            <div class="checkout_content">
+                <div class="checkout_form">
+                    <h2 class="address_title">1. Адрес получения товара</h2>
+
+                    <form action="{% url 'create_checkout_session' %}" method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <div class="block_input">
+                            <div class="form-group">
+                                {{ form.region }}
+                            </div>
+                            <div class="form-group">
+                                {{ form.address }}
+                            </div>
+                        </div>
+
+                        <div class="block_input">
+                            <div class="form-group">
+                                {{ form.city }}
+                            </div>
+                            <div class="form-group">
+                                {{ form.phone }}
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            {{ form.comment }}
+                        </div>
+
+                        <button class="btn-order" type="submit">Оформить заказ</button>
+                    </form>
+                </div>
+
+                <div class="check">
+                    <h2 class="address_title">Информация об оплате</h2>
+                    <div class="order_check_info">
+
+                        {% for item in products_cart %}
+                        <div class="count_price" style="margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
+
+                            <p>{{ item.product.name }}</p>
+
+                            <div class="price_count">
+                                <p class="info_count_price">
+                                    <span class="count_col">Количество:</span> {{ item.quantity }} шт
+                                </p>
+                                <p class="info_count_price">
+                                    <span class="count_col"> Итого:</span> {{ item.get_total_price|intcomma }} сум
+                                </p>
+                            </div>
+                        </div>
+                        {% endfor %}
+
+                        <div class="line_down_check"></div>
+                        <h2 class="pay_title">Сумма оплаты: {{ cart_price|intcomma }} сум</h2>
+
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</main>
+
+
+{% include 'components/_footer.html' %}

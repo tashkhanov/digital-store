@@ -1,0 +1,109 @@
+{% include 'components/_header.html' %}
+{% load static %}
+{% load humanize %}
+
+<main>
+    <div class="content_user">
+        <div class="user container">
+            <h3 class="user_room">Личный кабинет</h3>
+            <div class="user_block">
+                <div class="user_img">
+                    {% if profile.image %}
+                    <img class="user_img-img" src="{{ profile.image.url }}" alt="">
+                    {% else %}
+                    <img class="user_img-img"
+                         src="https://t3.ftcdn.net/jpg/07/52/62/60/360_F_752626005_5YK2pGH2aJS6Q4bcBg4PwebdyF062I2P.jpg"
+                         alt="">
+                    {% endif %}
+                    <div class="user_name">
+                        <p>{{ profile.user.username }}</p>
+                    </div>
+                </div>
+                <div class="user_info">
+                    <h2 class="user_title">Личные данные</h2>
+                    <ul class="lis__user_info">
+                        <li class="list_user"><p>Имя:</p> <span>{{ profile.user.first_name }}</span></li>
+                        <li class="list_user"><p>Фамилия:</p> <span>{{ profile.user.last_name }}</span></li>
+                        <li class="list_user"><p>Телефон:</p> <span>{{ profile.phone }}</span></li>
+                        <li class="list_user"><p>E-mail:</p> <span>{{ profile.user.email }}</span></li>
+                    </ul>
+                </div>
+            </div>
+            <a href="{% url 'change_profile' %}" class="btn btn_profile">Редактировать</a>
+        </div>
+    </div>
+
+    <div class="content_order">
+        <div class="my_orders">
+            <h3>Мои заказы</h3>
+            <img src="{% static 'assets/image/icons/errow_right.svg' %}" alt="" class="errow_down">
+        </div>
+
+        <ul class="list_orders">
+            {% for order in orders %}
+
+            <div style="background: #f9f9f9; padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+                <h4 class="order_price" style="margin-bottom: 10px;">
+                    Заказ №{{ order.pk }} от {{ order.created_at|date:"d.m.Y H:i" }} <br>
+                    <span style="color: #0F2859;">Сумма: {{ order.price|intcomma }} сум</span>
+                    {% if order.completed %}
+                    <span style="color: green; font-size: 14px;">(Оплачено)</span>
+                    {% else %}
+                    <span style="color: red; font-size: 14px;">(Не оплачено)</span>
+                    {% endif %}
+                </h4>
+
+                {% for item in order.products.all %}
+                <li class="order order_cart"
+                    style="border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 10px;">
+                    <div class="info">
+                        <a href="#">
+                            {% if item.photo %}
+                            <img class="order_cart_img" src="/media/{{ item.photo }}" alt="">
+                            {% else %}
+                            <img class="order_cart_img"
+                                 src="https://www.wolflair.com/wp-content/uploads/2017/01/placeholder.jpg" alt="">
+                            {% endif %}
+                        </a>
+                        <div class="info_order">
+                            <h4 class="product_title">{{ item.name }}</h4>
+                            <div class="color_quantity">
+                                <div class="color"><p>Цена:</p> <span>{{ item.price|intcomma }} сум</span></div>
+                                <div class="quantity"><p>Кол-во:</p> <span>{{ item.quantity }}</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="price_cart">
+                        <p class="product_price_title">Итого</p>
+                        <p class="product_price">
+                            {{ item.total_price|intcomma }} сум
+                        </p>
+                    </div>
+                </li>
+                {% endfor %}
+            </div>
+
+            {% empty %}
+            <p style="text-align: center; padding: 20px;">У вас пока нет заказов.</p>
+            {% endfor %}
+
+        </ul>
+    </div>
+
+    <div class="content_connect">
+        <p class="content_top_text">Привязка к аккаунтам соцсетей</p>
+        <p class="content_midle_text">Вы можете связать свой профиль с профилями в социальных сетях и сервисах:</p>
+
+
+        <div class="list_mail">
+            <img src="{% static 'assets/image/icons/tg.svg' %}" alt="">
+            <img src="{% static 'assets/image/icons/insta.svg' %}" alt="">
+            <img src="{% static 'assets/image/icons/fb.svg' %}" alt="">
+            <img src="{% static 'assets/image/icons/google.svg' %}" alt="">
+        </div>
+
+    </div>
+</main>
+
+{% include 'components/_footer.html' %}

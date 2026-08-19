@@ -1,0 +1,178 @@
+{% include 'components/_header.html' %}
+{% load static %}
+
+
+<style>
+    *{
+        font-family: "Regul";
+        font-style: normal;
+        font-weight: 400;
+    }
+    .edit-profile-page {
+        background-color: #f8f9fa;
+        padding: 50px 0;
+        min-height: 80vh;
+    }
+
+    .edit-card {
+        background: #ffffff;
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .edit-title {
+        font-size: 28px;
+        color: #0F2859;
+        margin-bottom: 30px;
+        text-align: center;
+        font-weight: 700;
+    }
+
+
+    .form-section-title {
+        font-size: 18px;
+        color: #555;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #eee;
+        margin-top: 20px;
+    }
+
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: #333;
+        font-weight: 500;
+        font-size: 14px;
+    }
+
+
+    .form-control {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid #e1e1e1;
+        border-radius: 8px;
+        font-size: 16px;
+        transition: border-color 0.3s;
+        box-sizing: border-box;
+    }
+
+    .form-control:focus {
+        border-color: #0F2859;
+        outline: none;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+
+    .form-actions {
+        display: flex;
+        gap: 15px;
+        margin-top: 30px;
+        justify-content: center;
+    }
+
+    .btn-save {
+        background-color: #0F2859;
+        color: #fff;
+        border: none;
+        padding: 12px 40px;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+
+    .btn-save:hover {
+        background-color: #1a3a7a;
+    }
+
+    .btn-cancel {
+        background-color: #f0f0f0;
+        color: #333;
+        text-decoration: none;
+        padding: 12px 30px;
+        border-radius: 8px;
+        font-size: 16px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.3s;
+    }
+
+    .btn-cancel:hover {
+        background-color: #e0e0e0;
+    }
+</style>
+
+<main>
+    <div class="edit-profile-page">
+        <div class="container">
+
+            <div class="edit-card">
+                <h1 class="edit-title">Редактирование профиля</h1>
+
+                <form action="{% url 'change_profile' %}" method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <h3 class="form-section-title">Учетные данные</h3>
+
+                    <div class="form-group">
+                        <label>Логин (Username)</label>
+                        {{ user_form.username }}
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Имя</label>
+                            {{ user_form.first_name }}
+                        </div>
+                        <div class="form-group">
+                            <label>Фамилия</label>
+                            {{ user_form.last_name }}
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email адрес</label>
+                        {{ user_form.email }}
+                    </div>
+
+                    <h3 class="form-section-title">Личная информация</h3>
+
+                    <div class="form-group">
+                        <label>Номер телефона</label>
+                        {{ profile_form.phone }}
+                    </div>
+
+                    <div class="form-group">
+                        <label>Фотография профиля</label>
+                        <div style="padding: 10px; border: 1px dashed #ccc; border-radius: 8px; background: #fafafa;">
+                            {{ profile_form.image }}
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <a href="{% url 'profile' %}" class="btn-cancel">Отмена</a>
+                        <button type="submit" class="btn-save">Сохранить изменения</button>
+                    </div>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+{% include 'components/_footer.html' %}

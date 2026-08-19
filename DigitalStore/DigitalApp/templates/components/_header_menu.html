@@ -1,0 +1,108 @@
+{% load static %}
+<div class="nav__header">
+        <div class="container">
+            <div class="nav_info">
+                <div class="nav_left">
+                </div>
+                <div class="nav_right">
+                    {% if request.user.is_authenticated %}
+                    <a href="{% url 'logout' %}">Выход</a>
+                    {% else %}
+                    <a href="{% url 'login' %}">Вход</a>
+                    <a href="{% url 'register' %}">Регистрация</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+<nav>
+    <div class="nav_menu_icon container">
+        <div class="nav__top">
+            <a href="{% url 'index' %}" class="logo">
+                <img src="{% static 'assets/image/logo/logo store 2.svg' %}" alt="">
+            </a>
+            <form action="{% url 'search' %}" method="get">
+                <label for="s" class="label_search">
+                    <input id="s" type="text" name="q" value="{{ request.GET.q }}" placeholder="Поиск по товарам" class="serch_in">
+                    <button type="submit">
+                        <img class="icon_serch" src="{% static 'assets/image/icons/Vector.svg' %}" alt="">
+                    </button>
+                </label>
+            </form>
+            <div class="nav_icon">
+                <ul class="icon">
+                    <li><a href="{% url 'favorite' %}" class="click_icon">{% if request.resolver_match.url_name == 'favorite' %}<i class="fa-solid fa-heart"></i>{% else %}<i class="fa-regular fa-heart"></i>{% endif %}</a></li>
+                    <li><a href="{% url 'my_cart' %}" class="click_icon"><img src="{% static 'assets/image/icon_header/bi_cart3 (1).svg' %}" alt=""></a>
+                    </li>
+                    <li><a href="{% url 'profile' %}" class="click_icon"><img src="{% static 'assets/image/icon_header/Group 522 (1).svg' %}" alt=""></a>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#!" class="category_burger"><img src="{% static 'assets/image/icons/burger.svg' %}" alt="">
+                        </a>
+                        <div class="dropdown-content">
+                            <ul class="list_burger">
+                                <li class="burger_list"><a href=""><img src="{% static 'assets/image/icon_burger/washing.svg' %}" alt="">
+                                    <span class="burger_text">Техника для дома</span></a></li>
+                                <li class="burger_list"><a href=""><img src="{% static 'assets/image/icon_burger/printer.svg' %}" alt="">
+                                    <span class="burger_text">Офисная техника</span></a></li>
+                                <li class="burger_list"><a href=""><img src="{% static 'assets/image/icon_burger/condition.svg' %}"
+                                                                        alt=""> <span class="burger_text">Климатическая техника</span></a>
+                                </li>
+                                <li class="burger_list"><a href=""><img src="{% static 'assets/image/icon_burger/tv.svg' %}" alt=""> <span
+                                        class="burger_text">Телевизоры</span></a></li>
+                                <li class="burger_list"><a href=""><img src="{% static 'assets/image/icon_burger/phone.svg' %}" alt="">
+                                    <span class="burger_text">Телефоны и гаджеты</span></a></li>
+                                <li class="burger_list"><a href=""><img src="{% static 'assets/image/icon_burger/komputer.svg' %}" alt="">
+                                    <span class="burger_text">Компьтеры и ноутбуки</span></a></li>
+                                <li class="burger_list"><a href=""><img src="{% static 'assets/image/icon_burger/photo.svg' %}" alt="">
+                                    <span class="burger_text">Фото и видео</span></a></li>
+                                <li class="burger_list"><a href=""><img src="{% static 'assets/image/icon_burger/fan.svg' %}" alt="">
+                                    <span class="burger_text">Красота и здоровье</span></a></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+
+    </div>
+
+</nav>
+
+
+<div class="header_nav_menu">
+        <div class="container">
+            <div class="nav__menu">
+                <ul class="nav__category">
+
+                    <li class="dropdown">
+                        <a href="" class="category_burger"><img src="{% static 'assets/image/icons/burger.svg' %}" alt="">
+                            <p class="cat_text">Каталог</p>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="#">Link 1</a>
+                            <a href="#">Link 2</a>
+                            <a href="#">Link 3</a>
+                        </div>
+                    </li>
+
+
+                    {% for cat in categories %}
+                    <li>
+                        <a href="{{ cat.get_absolute_url }}" class="category"><img src="{{ cat.icon.url }}" alt="">
+                            <p class="cat_text">{{ cat.name }}</p>
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
